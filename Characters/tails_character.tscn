@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://cxth2krj2pm80"]
+
+[ext_resource type="PackedScene" path="res://Characters/character.tscn" id="1_character"]
+[ext_resource type="PackedScene" uid="uid://gf0bsuwny1ha" path="res://Assets/Characters/Tails/tails.tscn" id="2_model"]
+
+[node name="TailsCharacter" unique_id=1380120349 instance=ExtResource("1_character")]
+
+[node name="CollisionShape3D" parent="." index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+
+[node name="Placeholder" parent="Visuals" index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+visible = false
+
+[node name="Front" parent="Visuals/Placeholder" index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -0.4)
+
+[node name="Tails" parent="Visuals" index="1" unique_id=1960729761 instance=ExtResource("2_model")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 0, 0, 0)
+
+[node name="CameraPivot" parent="." index="2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+
+[node name="SpringArm3D" parent="CameraPivot" index="0"]
+transform = Transform3D(1, 0, 0, 0, 0.9553365, 0.29552022, 0, -0.29552022, 0.9553365, 0, 0, 0)

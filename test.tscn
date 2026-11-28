@@ -1,14 +1,60 @@
 [gd_scene format=3 uid="uid://byc2qud103gm7"]
 
-[ext_resource type="PackedScene" uid="uid://gf0bsuwny1ha" path="res://Assets/Characters/Tails/tails.tscn" id="1_37kl0"]
+[ext_resource type="PackedScene" uid="uid://cxth2krj2pm80" path="res://Characters/tails_character.tscn" id="1_character"]
+[ext_resource type="Script" uid="uid://vw6vjr1s8rbd" path="res://prototype.gd" id="2_prototype"]
 
-[sub_resource type="PlaneMesh" id="PlaneMesh_mf4mk"]
+[sub_resource type="BoxMesh" id="Mesh_ground"]
+size = Vector3(40, 1, 40)
 
-[node name="Node3D" type="Node3D" unique_id=1857883272]
+[sub_resource type="BoxShape3D" id="Shape_ground"]
+size = Vector3(40, 1, 40)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=155860365]
-transform = Transform3D(2, 0, 0, 0, 1, 0, 0, 0, 2, 0, 0, 0)
-mesh = SubResource("PlaneMesh_mf4mk")
+[sub_resource type="BoxMesh" id="Mesh_platform"]
+size = Vector3(3, 1, 3)
 
-[node name="Tails" parent="." unique_id=1140124742 instance=ExtResource("1_37kl0")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.21359801, 0, -0.1294651)
+[sub_resource type="BoxShape3D" id="Shape_platform"]
+size = Vector3(3, 1, 3)
+
+[node name="Prototype" type="Node3D" unique_id=1434774156]
+script = ExtResource("2_prototype")
+
+[node name="Ground" type="StaticBody3D" parent="." unique_id=64561836]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Ground" unique_id=2105746218]
+mesh = SubResource("Mesh_ground")
+
+[node name="Collision" type="CollisionShape3D" parent="Ground" unique_id=810284806]
+shape = SubResource("Shape_ground")
+
+[node name="Step1" type="StaticBody3D" parent="." unique_id=782719602]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -3.6376033)
+
+[node name="Mesh" type="MeshInstance3D" parent="Step1" unique_id=1001230391]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.7070823)
+mesh = SubResource("Mesh_platform")
+
+[node name="Collision" type="CollisionShape3D" parent="Step1" unique_id=1734326674]
+shape = SubResource("Shape_platform")
+
+[node name="Step2" type="StaticBody3D" parent="." unique_id=407906278]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, -8)
+
+[node name="Mesh" type="MeshInstance3D" parent="Step2" unique_id=1228515820]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.24217129)
+mesh = SubResource("Mesh_platform")
+
+[node name="Collision" type="CollisionShape3D" parent="Step2" unique_id=1433249951]
+shape = SubResource("Shape_platform")
+
+[node name="Step3" type="StaticBody3D" parent="." unique_id=1890473761]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, -11)
+
+[node name="Mesh" type="MeshInstance3D" parent="Step3" unique_id=1176654365]
+mesh = SubResource("Mesh_platform")
+
+[node name="Collision" type="CollisionShape3D" parent="Step3" unique_id=1138435976]
+shape = SubResource("Shape_platform")
+
+[node name="Character" parent="." unique_id=145475203 instance=ExtResource("1_character")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 3)
