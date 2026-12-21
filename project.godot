@@ -15,7 +15,8 @@ compatibility/default_parent_skeleton_in_mesh_instance_3d=true
 [application]
 
 config/name="sonic-asym"
-run/main_scene="uid://byc2qud103gm7"
+config/version="0.0.1"
+run/main_scene="uid://gjj32v4pc1vf"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
 

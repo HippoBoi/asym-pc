@@ -15,6 +15,15 @@ size = Vector3(3, 1, 3)
 [sub_resource type="BoxShape3D" id="Shape_platform"]
 size = Vector3(3, 1, 3)
 
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ketxm"]
+
+[sub_resource type="Sky" id="Sky_ajtct"]
+sky_material = SubResource("ProceduralSkyMaterial_ketxm")
+
+[sub_resource type="Environment" id="Environment_ostoq"]
+background_mode = 2
+sky = SubResource("Sky_ajtct")
+
 [node name="Prototype" type="Node3D" unique_id=1434774156]
 script = ExtResource("2_prototype")
 
@@ -58,3 +67,6 @@ shape = SubResource("Shape_platform")
 
 [node name="Character" parent="." unique_id=145475203 instance=ExtResource("1_character")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 3)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1456343331]
+environment = SubResource("Environment_ostoq")
