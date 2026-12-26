@@ -19,12 +19,25 @@ signal ability_used(slot: int)
 @onready var visuals: Node3D = $Visuals
 @onready var camera_pivot: Node3D = $CameraPivot
 @onready var spring_arm: SpringArm3D = $CameraPivot/SpringArm3D
+@onready var camera: Camera3D = $CameraPivot/SpringArm3D/Camera3D
 
 var shiftLockEnabled = true;
 var orbiting := false;
 var orbitAnchor := Vector2.ZERO;
 
+var spawnPosition := Vector3.ZERO;
+
+func _enter_tree() -> void:
+	set_multiplayer_authority(name.to_int());
+
 func _ready() -> void:
+	if (not is_multiplayer_authority()):
+		set_physics_process(false);
+		set_process_unhandled_input(false);
+		return;
+
+	spawnPosition = global_position;
+	camera.current = true;
 	spring_arm.add_excluded_object(get_rid());
 	apply_mouse_mode();
 
@@ -86,6 +99,11 @@ func _physics_process(delta: float) -> void:
 		);
 	
 	move_and_slide();
+
+	if (global_position.y < -15.0):
+		global_position = spawnPosition;
+		velocity = Vector3.ZERO;
+		reset_physics_interpolation();
 
 func apply_mouse_mode() -> void:
 	if (shiftLockEnabled):

@@ -80,3 +80,4 @@ theme_override_font_sizes/font_size = 32
 text = "Options"
 
 [connection signal="pressed" from="Buttons/Buttons/Host" to="." method="_on_host_pressed"]
+[connection signal="pressed" from="Buttons/Buttons/Join" to="." method="_on_join_pressed"]
