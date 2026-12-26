@@ -4,7 +4,8 @@ extends CharacterBody3D
 signal ability_used(slot: int)
 
 @export_group("Movement")
-@export var move_speed: float = 8.0
+@export var walk_speed: float = 4.0
+@export var run_speed: float = 8.0
 @export var acceleration: float = 35.0
 @export var braking: float = 45.0
 @export_range(0.0, 1.0) var air_control: float = 0.6
@@ -27,6 +28,8 @@ var orbitAnchor := Vector2.ZERO;
 
 var spawnPosition := Vector3.ZERO;
 
+var running := false;
+
 func _enter_tree() -> void:
 	set_multiplayer_authority(name.to_int());
 
@@ -46,6 +49,9 @@ func _unhandled_input(event: InputEvent) -> void:
 		shiftLockEnabled = not shiftLockEnabled;
 		orbiting = false;
 		apply_mouse_mode();
+
+	elif (event.is_action_pressed("run_toggle")):
+		running = not running;
 
 	elif (event.is_action_pressed("right_click")) and not (shiftLockEnabled):
 		orbiting = true;
@@ -86,7 +92,7 @@ func _physics_process(delta: float) -> void:
 		velocity.y = jump_velocity;
 
 	var horizontal := Vector2(velocity.x, velocity.z).move_toward(
-		Vector2(direction.x, direction.z) * move_speed, rate * delta
+		Vector2(direction.x, direction.z) * (run_speed if running else walk_speed), rate * delta
 	);
 	
 	velocity.x = horizontal.x;
