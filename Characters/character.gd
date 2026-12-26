@@ -98,7 +98,7 @@ func _physics_process(delta: float) -> void:
 		jumpCooldownLeft = jump_cooldown;
 
 	var horizontal := Vector2(velocity.x, velocity.z).move_toward(
-		Vector2(direction.x, direction.z) * (run_speed if running else walk_speed), rate * delta
+		Vector2(direction.x, direction.z) * get_move_speed(), rate * delta
 	);
 	
 	velocity.x = horizontal.x;
@@ -116,6 +116,9 @@ func _physics_process(delta: float) -> void:
 		global_position = spawnPosition;
 		velocity = Vector3.ZERO;
 		reset_physics_interpolation();
+
+func get_move_speed():
+	return run_speed if running else walk_speed;
 
 func apply_gravity(delta: float):
 	velocity.y = maxf(velocity.y - gravity * delta, -max_fall_speed);

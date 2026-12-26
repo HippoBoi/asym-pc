@@ -1,9 +1,10 @@
 extends PrototypeCharacter
 
-const flyAscend = 6.0;
+const flyAscend = 4.0;
 const flyDescend = 2.0;
 const flyDuration = 6.0;
 const flyCooldown = 10.0;
+const flySpeed = 9.0;
 
 var flying = false;
 var flyTimeLeft = 0.0;
@@ -18,6 +19,9 @@ func _physics_process(delta: float):
 
 		if (is_on_floor() or flyTimeLeft <= 0.0):
 			end_fly();
+
+func get_move_speed():
+	return flySpeed if flying else super();
 
 func apply_gravity(delta: float):
 	if (flying):
