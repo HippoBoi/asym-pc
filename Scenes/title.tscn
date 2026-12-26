@@ -64,6 +64,13 @@ grow_vertical = 2
 theme_override_constants/separation = 12
 alignment = 1
 
+[node name="NameField" type="LineEdit" parent="Buttons/Buttons"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "Player"
+placeholder_text = "Your name"
+alignment = 1
+
 [node name="Host" type="Button" parent="Buttons/Buttons" unique_id=1455872906]
 layout_mode = 2
 theme_override_font_sizes/font_size = 32
