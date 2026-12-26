@@ -2,8 +2,10 @@
 
 [ext_resource type="PackedScene" path="res://Characters/character.tscn" id="1_character"]
 [ext_resource type="PackedScene" uid="uid://gf0bsuwny1ha" path="res://Assets/Characters/Tails/tails.tscn" id="2_model"]
+[ext_resource type="Script" uid="uid://b5scoii518l74" path="res://Characters/tails_character.gd" id="3_script"]
 
 [node name="TailsCharacter" unique_id=1380120349 instance=ExtResource("1_character")]
+script = ExtResource("3_script")
 
 [node name="CollisionShape3D" parent="." index="0"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)

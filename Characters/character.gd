@@ -22,6 +22,7 @@ signal ability_used(slot: int)
 @onready var camera_pivot: Node3D = $CameraPivot
 @onready var spring_arm: SpringArm3D = $CameraPivot/SpringArm3D
 @onready var camera: Camera3D = $CameraPivot/SpringArm3D/Camera3D
+@onready var crosshair: CanvasLayer = $Crosshair
 
 var shiftLockEnabled = true;
 var orbiting := false;
@@ -91,7 +92,7 @@ func _physics_process(delta: float) -> void:
 
 	if not (is_on_floor()):
 		rate *= air_control;
-		velocity.y = maxf(velocity.y - gravity * delta, -max_fall_speed);
+		apply_gravity(delta);
 	elif (Input.is_action_just_pressed("jump") and jumpCooldownLeft <= 0.0):
 		velocity.y = jump_velocity;
 		jumpCooldownLeft = jump_cooldown;
@@ -116,7 +117,12 @@ func _physics_process(delta: float) -> void:
 		velocity = Vector3.ZERO;
 		reset_physics_interpolation();
 
+func apply_gravity(delta: float):
+	velocity.y = maxf(velocity.y - gravity * delta, -max_fall_speed);
+
 func apply_mouse_mode() -> void:
+	crosshair.visible = shiftLockEnabled;
+
 	if (shiftLockEnabled):
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED;
 	else:
