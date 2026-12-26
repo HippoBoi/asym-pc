@@ -2,7 +2,7 @@ extends PrototypeCharacter
 
 const flyAscend = 4.0;
 const flyDescend = 2.0;
-const flyDuration = 6.0;
+const flyDuration = 4.0;
 const flyCooldown = 10.0;
 const flySpeed = 9.0;
 
@@ -10,15 +10,21 @@ var flying = false;
 var flyTimeLeft = 0.0;
 var flyCooldownLeft = 0.0;
 
+@onready var flyBar = $FlyBar;
+@onready var flyFill = $FlyBar/Fill;
+
 func _physics_process(delta: float):
 	super(delta);
 	flyCooldownLeft = maxf(flyCooldownLeft - delta, 0.0);
 
-	if (flying):
+	if (flying and Input.is_action_pressed("jump")):
 		flyTimeLeft -= delta;
 
-		if (is_on_floor() or flyTimeLeft <= 0.0):
-			end_fly();
+	if (flying and (is_on_floor() or flyTimeLeft <= 0.0)):
+		end_fly();
+
+	flyBar.visible = flying;
+	flyFill.scale.y = flyTimeLeft / flyDuration;
 
 func get_move_speed():
 	return flySpeed if flying else super();

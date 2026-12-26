@@ -3,6 +3,8 @@
 [ext_resource type="PackedScene" path="res://Characters/character.tscn" id="1_character"]
 [ext_resource type="PackedScene" uid="uid://gf0bsuwny1ha" path="res://Assets/Characters/Tails/tails.tscn" id="2_model"]
 [ext_resource type="Script" uid="uid://b5scoii518l74" path="res://Characters/tails_character.gd" id="3_script"]
+[ext_resource type="Texture2D" uid="uid://dj00b23agjipk" path="res://Assets/Sprites/emptybar.png" id="4_6f5xc"]
+[ext_resource type="Texture2D" uid="uid://hdiaxnt88jva" path="res://Assets/Sprites/emptybar (1).png" id="4_ytim7"]
 
 [node name="TailsCharacter" unique_id=1380120349 instance=ExtResource("1_character")]
 script = ExtResource("3_script")
@@ -25,3 +27,20 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
 
 [node name="SpringArm3D" parent="CameraPivot" index="0"]
 transform = Transform3D(1, 0, 0, 0, 0.9553365, 0.29552022, 0, -0.29552022, 0.9553365, 0, 0, 0)
+
+[node name="FlyBar" type="Node3D" parent="." index="4" unique_id=117415860]
+transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 1, 2.2119775, 0)
+visible = false
+
+[node name="Background" type="Sprite3D" parent="FlyBar" index="0" unique_id=1120067507]
+centered = false
+billboard = 1
+render_priority = 1
+texture = ExtResource("4_6f5xc")
+
+[node name="Fill" type="Sprite3D" parent="FlyBar" index="1" unique_id=1212791308]
+centered = false
+offset = Vector2(0, 2)
+pixel_size = 0.00975
+billboard = 1
+texture = ExtResource("4_ytim7")
