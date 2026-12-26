@@ -11,9 +11,10 @@ signal ability_used(slot: int)
 @export_range(0.0, 1.0) var air_control: float = 0.6
 @export var turn_speed: float = 12.0
 @export_group("Jump")
-@export var jump_velocity: float = 9.0
+@export var jump_velocity: float = 11.0
 @export var gravity: float = 24.0
 @export var max_fall_speed: float = 40.0
+@export var jump_cooldown: float = 1.5
 @export_group("Camera")
 @export var mouse_sensitivity: float = 0.003
 
@@ -29,6 +30,8 @@ var orbitAnchor := Vector2.ZERO;
 var spawnPosition := Vector3.ZERO;
 
 var running := false;
+
+var jumpCooldownLeft := 0.0;
 
 func _enter_tree() -> void:
 	set_multiplayer_authority(name.to_int());
@@ -84,12 +87,14 @@ func _physics_process(delta: float) -> void:
 	direction = direction.limit_length();
 	
 	var rate := acceleration if not input_direction.is_zero_approx() else braking;
-	
+	jumpCooldownLeft = maxf(jumpCooldownLeft - delta, 0.0);
+
 	if not (is_on_floor()):
 		rate *= air_control;
 		velocity.y = maxf(velocity.y - gravity * delta, -max_fall_speed);
-	elif (Input.is_action_just_pressed("jump")):
+	elif (Input.is_action_just_pressed("jump") and jumpCooldownLeft <= 0.0):
 		velocity.y = jump_velocity;
+		jumpCooldownLeft = jump_cooldown;
 
 	var horizontal := Vector2(velocity.x, velocity.z).move_toward(
 		Vector2(direction.x, direction.z) * (run_speed if running else walk_speed), rate * delta
